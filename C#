@@ -1,0 +1,133 @@
+using System;
+
+namespace EmployeeManagementSystem
+{
+    public class Employee
+    {
+        private string name;
+        private int age;
+        private double salary;
+
+        public string Name
+        {
+            get { return name; }
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                    throw new ArgumentException("Name cannot be null or empty.");
+                name = value;
+            }
+        }
+
+        public int Age
+        {
+            get { return age; }
+            set
+            {
+                if (value <= 0)
+                    throw new ArgumentException("Age must be greater than zero.");
+                age = value;
+            }
+        }
+
+        public double Salary
+        {
+            get { return salary; }
+            set
+            {
+                if (value <= 0)
+                    throw new ArgumentException("Salary must be greater than zero.");
+                salary = value;
+            }
+        }
+
+        public Employee()
+        {
+            Name = "Unknown";
+            Age = 18;
+            Salary = 0;
+        }
+
+        public Employee(string name, int age, double salary)
+        {
+            Name = name;
+            Age = age;
+            Salary = salary;
+        }
+
+        public void DisplayInfo()
+        {
+            Console.WriteLine($"Employee Details:");
+            Console.WriteLine($"Name: {Name}");
+            Console.WriteLine($"Age: {Age}");
+            Console.WriteLine($"Salary: ${Salary:F2}");
+            Console.WriteLine("---------------------------");
+        }
+
+        public void GiveRaise(double amount)
+        {
+            if (amount <= 0)
+            {
+                Console.WriteLine("Raise amount must be positive.");
+                return;
+            }
+            Salary += amount;
+            Console.WriteLine($"Salary increased by ${amount:F2}. New salary: ${Salary:F2}");
+        }
+    }
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine("========== EMPLOYEE MANAGEMENT SYSTEM ==========\n");
+
+            try
+            {
+                Console.WriteLine("1. Creating Employee using Default Constructor:");
+                Employee emp1 = new Employee();
+                emp1.DisplayInfo();
+                emp1.GiveRaise(500);
+                emp1.DisplayInfo();
+
+                Console.WriteLine("\n-------------------------------------------\n");
+
+                Console.WriteLine("2. Creating Employee using Parameterized Constructor:");
+                Employee emp2 = new Employee("Ahmed Mohamed", 30, 4500);
+                emp2.DisplayInfo();
+                emp2.GiveRaise(1000);
+                emp2.DisplayInfo();
+
+                Console.WriteLine("\n-------------------------------------------\n");
+
+                Console.WriteLine("3. Creating Employee with age 15 (Parameterized Constructor):");
+                Employee emp3 = new Employee("Sara Ali", 15, 2000);
+                emp3.DisplayInfo();
+                emp3.GiveRaise(750);
+                emp3.DisplayInfo();
+
+                Console.WriteLine("\n-------------------------------------------\n");
+
+                Console.WriteLine("4. Creating Employee with invalid data to test validation:");
+                try
+                {
+                    Employee emp4 = new Employee("", -5, -1000);
+                    emp4.DisplayInfo();
+                }
+                catch (ArgumentException ex)
+                {
+                    Console.WriteLine($"Validation Error: {ex.Message}");
+                }
+
+                Console.WriteLine("\n===========================================");
+                Console.WriteLine("Program executed successfully!");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"An error occurred: {ex.Message}");
+            }
+
+            Console.ReadKey();
+        }
+    }
+}
